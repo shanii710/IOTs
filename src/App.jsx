@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import IoTTools from "./IoTTools.jsx";
 
 const initialDevices = [
   {
@@ -49,6 +50,7 @@ function Icon({ name, size = 20, className = "" }) {
   const paths = {
     grid: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></>,
     devices: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
+    tools: <><path d="m14.7 6.3 3-3a5 5 0 0 1-6.4 6.4l-7.5 7.5a2.1 2.1 0 0 0 3 3l7.5-7.5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z" /></>,
     rooms: <><path d="m3 10 9-7 9 7" /><path d="M5 9v12h14V9M9 21v-7h6v7" /></>,
     activity: <><path d="M3 12h4l3-8 4 16 3-8h4" /></>,
     settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.7l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)" /></>,
@@ -171,6 +173,7 @@ function App() {
           {[
             ["Overview", "grid"],
             ["Devices", "devices"],
+            ["IoT tools", "tools"],
             ["Rooms", "rooms"],
             ["Activity", "activity"],
           ].map(([label, icon]) => (
@@ -231,6 +234,10 @@ function App() {
         </header>
 
         <div className="page-content">
+          <div hidden={activeNav !== "IoT tools"}>
+            <IoTTools />
+          </div>
+          <div hidden={activeNav === "IoT tools"}>
           <section className="welcome-row">
             <div>
               <div className="date-kicker">{dateWithYear}</div>
@@ -337,6 +344,7 @@ function App() {
             </article>
           </section>
           <footer className="page-footer"><span>Made for a home that feels a little more you.</span><span><i /> All devices synced just now</span></footer>
+          </div>
         </div>
       </main>
     </div>
